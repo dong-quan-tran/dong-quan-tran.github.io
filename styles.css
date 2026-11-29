@@ -549,6 +549,10 @@ input.more-scroll-track{appearance:none;-webkit-appearance:none;display:block;fl
   html:has(#work:target) { scroll-padding-top: 12px; }
   #work { padding-top: 14px; }
   #work > .section-heading { margin-bottom: 12px; }
+  #work > .section-heading, #work > .project-grid {
+    width: min(92%, 64rem);
+    margin-inline: auto;
+  }
   .project-grid { gap: 12px 18px; }
   .project-grid .project-card .project-art {
     height: clamp(200px, calc((100svh - 108px) / 3), 315px);
