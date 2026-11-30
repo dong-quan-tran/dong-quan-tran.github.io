@@ -245,9 +245,14 @@ const dialog = document.querySelector('#project-dialog');
 document.querySelectorAll('[data-project]').forEach(button => {
   button.addEventListener('click', () => {
     const project = projects[button.dataset.project];
-    document.querySelector('#dialog-content').innerHTML = `
-      <h2 id="dialog-title">${project.name}</h2>
-      <div class="tags"><span>${project.displayCategory || project.category}</span></div>
+    const award = button.closest('.project-card')?.querySelector('.hackathon-awards');
+    const content = document.querySelector('#dialog-content');
+    content.innerHTML = `
+      <div class="dialog-heading">
+        <h2 id="dialog-title" tabindex="-1" autofocus>${project.name}</h2>
+        <div class="dialog-links project-actions">${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener noreferrer">Live</a>` : ''}${project.linkedin ? `<a href="${project.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}<a href="${project.repoUrl || github + project.repo}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </div>
+      ${award ? '' : `<div class="tags"><span>${project.displayCategory || project.category}</span></div>`}
       <p class="dialog-lede">${project.summary || project.lede}</p>
       ${project.stack ? `<h3>Tools & technologies</h3><div class="tags dialog-stack" aria-label="Tools and technologies">${project.stack.map(tool => `<span>${tool}</span>`).join('')}</div>` : ''}
       <h3>The problem</h3><p>${project.problem}</p>
@@ -255,13 +260,17 @@ document.querySelectorAll('[data-project]').forEach(button => {
       <div class="dialog-flow">${project.flow}</div>
       <h3>A decision that matters</h3><p>${project.decision}</p>
       <h3>Evidence & limits</h3><p>${project.evidence}</p>
-      <div class="dialog-links project-actions">${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener noreferrer">Live</a>` : ''}${project.linkedin ? `<a href="${project.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}<a href="${project.repoUrl || github + project.repo}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       <p class="dialog-source">${project.scope} Project details are based on the linked repository documentation.</p>`;
+    if (award) {
+      const context = document.createElement('div');
+      context.className = 'hackathon-context dialog-award';
+      context.append(award.cloneNode(true));
+      content.querySelector('.dialog-heading').after(context);
+    }
     dialog.showModal();
     dialog.scrollTop = 0;
   });
 });
-document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
   const bounds = dialog.getBoundingClientRect();
